@@ -1,0 +1,48 @@
+# wiredrawer
+
+A CLI that polls your process's live socket table (via `/proc/net/tcp` and
+`/proc/net/tcp6`, no root required) and will serve a local webpage rendering
+every open connection as an animated subway map — trains running between
+your host and remote peers, colored by protocol and port.
+
+This is early-stage: the current code parses kernel socket snapshots into a
+typed, in-memory connection list. The polling loop, process-to-socket
+matching, and the subway-map web UI are not built yet.
+
+## Install
+
+Requires Python 3.9+. No third-party dependencies — everything is built on
+the standard library.
+
+```sh
+git clone <this-repository>
+cd wiredrawer
+python3 -m pip install -e .
+```
+
+## Usage
+
+The poller can be used as a library today:
+
+```python
+from wiredrawer.poller import read_connections
+
+for conn in read_connections():
+    print(conn.protocol, conn.local_addr, conn.local_port, "->",
+          conn.remote_addr, conn.remote_port, conn.state)
+```
+
+`read_connections()` reads `/proc/net/tcp` and `/proc/net/tcp6` and returns a
+list of `Connection` objects (protocol, local/remote address and port,
+state, uid, inode, queue sizes). `parse_proc_net(text, protocol)` is the
+pure function underneath it, usable directly against any snapshot text
+(for example a saved fixture) without touching the filesystem.
+
+There is no `wiredrawer` command yet; the CLI entry point and the subway-map
+server arrive in later milestones.
+
+## Status
+
+This project is being built autonomously, milestone by milestone. Each
+milestone is only kept if it builds, imports cleanly, and its test suite
+passes.
