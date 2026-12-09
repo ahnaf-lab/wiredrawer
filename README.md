@@ -6,8 +6,9 @@ every open connection as an animated subway map — trains running between
 your host and remote peers, colored by protocol and port.
 
 This is early-stage: the current code parses kernel socket snapshots into a
-typed, in-memory connection list. The polling loop, process-to-socket
-matching, and the subway-map web UI are not built yet.
+typed, in-memory connection list and lays that list out as a deterministic
+station graph (one host station, one station per remote endpoint). The
+process-to-socket matching and the subway-map web UI are not built yet.
 
 ## Install
 
@@ -37,6 +38,25 @@ list of `Connection` objects (protocol, local/remote address and port,
 state, uid, inode, queue sizes). `parse_proc_net(text, protocol)` is the
 pure function underneath it, usable directly against any snapshot text
 (for example a saved fixture) without touching the filesystem.
+
+`build_layout(connections)` turns that list into a `Layout`: a single
+`"host"` station at the origin, one `Station` per distinct remote
+`(address, port)` pair arranged evenly around it, and one `Edge` per
+connection linking the host to its remote station. The remote stations are
+ordered by their id (not by poll order), so the same connections always
+produce the same layout, which is what lets the eventual UI animate trains
+smoothly between polls instead of re-laying the map out from scratch:
+
+```python
+from wiredrawer.layout import build_layout
+from wiredrawer.poller import read_connections
+
+layout = build_layout(read_connections())
+for station in layout.stations:
+    print(station.id, station.kind, station.x, station.y)
+for edge in layout.edges:
+    print(edge.source, "->", edge.target, edge.connection.protocol)
+```
 
 There is no `wiredrawer` command yet; the CLI entry point and the subway-map
 server arrive in later milestones.
