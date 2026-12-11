@@ -1,0 +1,111 @@
+{
+  "stations": [
+    {
+      "id": "host",
+      "label": "host",
+      "kind": "host",
+      "x": 0.0,
+      "y": 0.0
+    },
+    {
+      "id": "0.0.0.0:0",
+      "label": "0.0.0.0:0",
+      "kind": "remote",
+      "x": 1.0,
+      "y": 0.0
+    },
+    {
+      "id": "1.1.1.1:53",
+      "label": "1.1.1.1:53",
+      "kind": "remote",
+      "x": 0.5000000000000001,
+      "y": 0.8660254037844386
+    },
+    {
+      "id": "93.184.216.34:443",
+      "label": "93.184.216.34:443",
+      "kind": "remote",
+      "x": -0.4999999999999998,
+      "y": 0.8660254037844387
+    },
+    {
+      "id": "::1:8765",
+      "label": "::1:8765",
+      "kind": "remote",
+      "x": -1.0,
+      "y": 1.2246467991473532e-16
+    },
+    {
+      "id": ":::0",
+      "label": ":::0",
+      "kind": "remote",
+      "x": -0.5000000000000004,
+      "y": -0.8660254037844384
+    },
+    {
+      "id": "::ffff:20.85.130.105:443",
+      "label": "::ffff:20.85.130.105:443",
+      "kind": "remote",
+      "x": 0.5000000000000001,
+      "y": -0.8660254037844386
+    }
+  ],
+  "edges": [
+    {
+      "source": "host",
+      "target": "0.0.0.0:0",
+      "protocol": "tcp",
+      "local_port": 8765,
+      "remote_port": 0,
+      "state": "LISTEN"
+    },
+    {
+      "source": "host",
+      "target": "1.1.1.1:53",
+      "protocol": "tcp",
+      "local_port": 51002,
+      "remote_port": 53,
+      "state": "TIME_WAIT"
+    },
+    {
+      "source": "host",
+      "target": "93.184.216.34:443",
+      "protocol": "tcp",
+      "local_port": 51000,
+      "remote_port": 443,
+      "state": "ESTABLISHED"
+    },
+    {
+      "source": "host",
+      "target": "93.184.216.34:443",
+      "protocol": "tcp",
+      "local_port": 51001,
+      "remote_port": 443,
+      "state": "ESTABLISHED"
+    },
+    {
+      "source": "host",
+      "target": ":::0",
+      "protocol": "tcp6",
+      "local_port": 22,
+      "remote_port": 0,
+      "state": "LISTEN"
+    },
+    {
+      "source": "host",
+      "target": "::1:8765",
+      "protocol": "tcp6",
+      "local_port": 4321,
+      "remote_port": 8765,
+      "state": "CLOSE_WAIT"
+    },
+    {
+      "source": "host",
+      "target": "::ffff:20.85.130.105:443",
+      "protocol": "tcp6",
+      "local_port": 46200,
+      "remote_port": 443,
+      "state": "ESTABLISHED"
+    }
+  ]
+}

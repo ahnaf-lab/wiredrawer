@@ -75,6 +75,14 @@ then open `http://127.0.0.1:8765/` in a browser. There is no packaged
 owns each connection) arrives in a later milestone — right now every station
 label is just a remote `address:port` pair.
 
+`tests/fixtures/golden/` pins a fixed `/proc/net/tcp` and `/proc/net/tcp6`
+snapshot against a checked-in `layout.json`: `tests/test_golden.py` parses
+that snapshot, runs it through `build_layout` and `layout_to_json`, and
+through a real `/api/layout` HTTP request, and asserts the result matches
+the golden document byte-for-byte. A change that shifts a station's
+coordinates, reorders an edge, or alters the JSON shape fails there even if
+every other test still passes.
+
 ## Status
 
 This project is being built autonomously, milestone by milestone. Each
