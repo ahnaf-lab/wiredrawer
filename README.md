@@ -7,9 +7,10 @@ your host and remote peers, colored by protocol and port.
 
 This is early-stage: the current code parses kernel socket snapshots into a
 typed, in-memory connection list, lays that list out as a deterministic
-station graph (one host station, one station per remote endpoint), and
-serves that graph over a small local HTTP server as an animated subway map.
-Matching sockets back to the processes that own them is not built yet.
+station graph (one host station, one station per remote endpoint), serves
+that graph over a small local HTTP server as an animated subway map, and
+exposes all of that as a `wiredrawer watch` command. Matching individual
+sockets back to the specific processes that own them is not built yet.
 
 ## Install
 
@@ -24,7 +25,33 @@ python3 -m pip install -e .
 
 ## Usage
 
-The poller can be used as a library today:
+Installing the package (see Install above) puts a `wiredrawer` command on
+your `PATH`:
+
+```sh
+wiredrawer watch
+```
+
+opens `http://127.0.0.1:8765/` serving the subway map for this host's own
+connections (read from `/proc/net/tcp` and `/proc/net/tcp6`). Pass a pid to
+watch a specific process's network namespace instead:
+
+```sh
+wiredrawer watch 1234
+```
+
+(readable without root as long as the target process shares your user).
+`--host` and `--port` override the bind address, e.g.
+`wiredrawer watch --port 9000`.
+
+/proc only exists on Linux. On any other platform - or any sandbox without
+/proc mounted - there is nothing for `watch` to poll, so it automatically
+falls back to a small, fixed, synthetic connection list so the map still
+has something to draw; pass `--demo` to use that same fallback explicitly
+on a machine that does have /proc, for example to try the UI without a
+live process to point at.
+
+Everything the CLI does is also usable as a library:
 
 ```python
 from wiredrawer.poller import read_connections
@@ -70,10 +97,12 @@ response per poll. To try it against your own machine's live connections:
 python3 -m wiredrawer.server --host 127.0.0.1 --port 8765
 ```
 
-then open `http://127.0.0.1:8765/` in a browser. There is no packaged
-`wiredrawer` CLI command yet, and process-to-socket matching (which process
-owns each connection) arrives in a later milestone — right now every station
-label is just a remote `address:port` pair.
+then open `http://127.0.0.1:8765/` in a browser. `wiredrawer watch` (above)
+wraps this same server with pid- and demo-aware connection sources; this
+form is the lower-level building block it's built from. Process-to-socket
+matching (which process owns each connection) arrives in a later
+milestone — right now every station label is just a remote `address:port`
+pair.
 
 `tests/fixtures/golden/` pins a fixed `/proc/net/tcp` and `/proc/net/tcp6`
 snapshot against a checked-in `layout.json`: `tests/test_golden.py` parses

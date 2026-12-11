@@ -8,6 +8,9 @@ version = "0.1.0"
 description = "Render your process's live socket table as an animated subway map"
 requires-python = ">=3.9"
 
+[project.scripts]
+wiredrawer = "wiredrawer.cli:main"
+
 [tool.setuptools.packages.find]
 include = ["wiredrawer*"]
 
