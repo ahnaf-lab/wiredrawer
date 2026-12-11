@@ -6,9 +6,10 @@ every open connection as an animated subway map — trains running between
 your host and remote peers, colored by protocol and port.
 
 This is early-stage: the current code parses kernel socket snapshots into a
-typed, in-memory connection list and lays that list out as a deterministic
-station graph (one host station, one station per remote endpoint). The
-process-to-socket matching and the subway-map web UI are not built yet.
+typed, in-memory connection list, lays that list out as a deterministic
+station graph (one host station, one station per remote endpoint), and
+serves that graph over a small local HTTP server as an animated subway map.
+Matching sockets back to the processes that own them is not built yet.
 
 ## Install
 
@@ -58,8 +59,21 @@ for edge in layout.edges:
     print(edge.source, "->", edge.target, edge.connection.protocol)
 ```
 
-There is no `wiredrawer` command yet; the CLI entry point and the subway-map
-server arrive in later milestones.
+`create_server(host, port, tcp_path, tcp6_path)` builds (but does not start)
+an HTTP server that serves the subway-map page and a `/api/layout` JSON
+endpoint. The page's JavaScript polls `/api/layout` every two seconds and
+redraws an SVG train for each connection, looping it from the host station
+to its remote peer; nothing is pushed from the server beyond that one JSON
+response per poll. To try it against your own machine's live connections:
+
+```sh
+python3 -m wiredrawer.server --host 127.0.0.1 --port 8765
+```
+
+then open `http://127.0.0.1:8765/` in a browser. There is no packaged
+`wiredrawer` CLI command yet, and process-to-socket matching (which process
+owns each connection) arrives in a later milestone — right now every station
+label is just a remote `address:port` pair.
 
 ## Status
 

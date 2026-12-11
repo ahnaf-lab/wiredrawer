@@ -1,0 +1,71 @@
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #0b1020;
+  color: #e6e9f2;
+}
+
+header {
+  padding: 0.75rem 1.25rem;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+#status {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  color: #8891b3;
+}
+
+#map {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 4.5rem);
+}
+
+.station-ring {
+  fill: none;
+  stroke-width: 0.02;
+}
+
+.station-ring.host {
+  stroke: #e6e9f2;
+}
+
+.station-ring.remote {
+  stroke: #556;
+}
+
+.station-dot {
+  fill: #e6e9f2;
+}
+
+.station-dot.remote {
+  fill: #a7b0d8;
+}
+
+.station-label {
+  fill: #8891b3;
+  font-size: 0.055px;
+}
+
+.line {
+  stroke-width: 0.012;
+  fill: none;
+  opacity: 0.5;
+}
+
+.train {
+  r: 0.03;
+  stroke: #0b1020;
+  stroke-width: 0.006;
+}
